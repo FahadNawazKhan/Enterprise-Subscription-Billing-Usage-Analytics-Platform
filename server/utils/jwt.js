@@ -8,6 +8,3 @@ export const generateToken = (userid) => {
     )
 }
 
-export const verifyToken = (userid) => {
-
-}

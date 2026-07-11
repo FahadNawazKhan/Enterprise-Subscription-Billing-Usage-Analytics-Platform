@@ -25,6 +25,15 @@ export const login = async (req, res) => {
             })
         }
 
+        const token = generateToken(user._id)
+
+        res.cookie('token', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'strict',
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        })
+
 
         res.status(200).json({
             success: true,
@@ -88,14 +97,25 @@ export const register = async (req, res) => {
     }
 }
 export const logout = (req, res) => {
-    res.status(200).json({
+
+    res.clearCookie("token");
+
+    return res.status(200).json({
         success: true,
-        message: 'logout controller'
-    })
+        message: "Logged out successfully",
+    });
+
+
 }
 export const me = (req, res) => {
+
+    const { email, name } = req.user
+
+    const data = { email, name }
+
     res.status(200).json({
         success: true,
-        message: 'me controller'
+        message: 'Authorized',
+        data: data
     })
 }
